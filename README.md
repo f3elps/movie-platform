@@ -53,6 +53,35 @@ npm start
 
 Você verá o menu principal e poderá começar a interagir com o banco de dados de filmes.
 
+## 🐳 Executando com Docker (Opcional)
+
+Você também pode executar a aplicação dentro de um container Docker, o que garante um ambiente isolado e consistente.
+
+1.  **Construa a imagem Docker**:
+    No diretório raiz do projeto (onde o `Dockerfile` está localizado), execute:
+    ```bash
+    docker build -t movie-cli-app .
+    ```
+
+2.  **Execute o container**:
+    Para rodar a aplicação de forma interativa, use o comando abaixo. O banco de dados será criado e armazenado *dentro* do container, sendo perdido quando o container for removido.
+    ```bash
+    docker run -it --rm movie-cli-app
+    ```
+
+3.  **Executando com persistência de dados**:
+    Para que o arquivo do banco de dados (`movies.db`) não seja perdido, podemos mapear um volume do seu computador (host) para o container.
+
+    Execute o container mapeando o diretório atual para o diretório de trabalho da aplicação dentro do container:
+    ```bash
+    # Para Linux/macOS
+    docker run -it --rm -v $(pwd):/usr/src/app movie-cli-app
+
+    # Para Windows (PowerShell)
+    docker run -it --rm -v ${PWD}:/usr/src/app movie-cli-app
+    ```
+    Dessa forma, o arquivo `movies.db` será criado e salvo na pasta do seu projeto local, persistindo entre as execuções do container.
+
 ## 📖 Como Usar
 
 Ao iniciar a aplicação, um menu principal será exibido com as seguintes opções:
@@ -88,6 +117,7 @@ movie-platform/
 ├── .gitignore         # Arquivos e pastas a serem ignorados pelo Git
 ├── database.js        # Lógica de conexão e inicialização do banco de dados
 ├── index.js           # Arquivo principal da aplicação (lógica do menu e CRUD)
+├── Dockerfile         # Instruções para construir a imagem Docker
 ├── movies.db          # Arquivo do banco de dados SQLite (gerado na execução)
 ├── package.json       # Metadados do projeto e lista de dependências
 └── README.md          # Este arquivo

@@ -1,0 +1,10 @@
+# Ignora a pasta de dependências do Node.js, pois ela será instalada dentro do container.
+node_modules
+
+# Ignora o arquivo de banco de dados local para não ser copiado para a imagem.
+movies.db
+
+# Ignora arquivos e pastas de controle de versão e configuração do Docker.
+.git
+.gitignore
+Dockerfile

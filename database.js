@@ -44,7 +44,7 @@ export async function initializeDatabase() {
     }
 }
 
-export async function addMovieInDb(db) {
+export async function addMovieInDb(db, movieData) {
     // Executa a instrução SQL INSERT para adicionar o novo filme.
     // Usar '?' (placeholders) previne ataques de SQL Injection.
     await db.run(
@@ -53,4 +53,24 @@ export async function addMovieInDb(db) {
         [movieData.title, movieData.director, movieData.rating, movieData.box_office, movieData.description, movieData.released_at, movieData.genre]
     );
     console.log(`\n✅ Filme "${movieData.title}" adicionado com sucesso!`);
+}
+
+export async function editMovieInDb(db, id, newValues) {
+    // Executa a instrução SQL UPDATE para atualizar o filme no banco de dados.
+    await db.run(
+        `UPDATE movies SET title = ?, director = ?, rating = ?, box_office = ?, description = ?, released_at = ?, genre = ? WHERE id = ?`,
+        [newValues.title, newValues.director, newValues.rating, newValues.box_office, newValues.description, newValues.released_at, newValues.genre, id]
+    );
+    console.log(`\n✅ Filme com ID ${id} atualizado com sucesso!`);
+}
+
+export async function removeMovieInDb(db, id, title) {
+    // Executa a instrução SQL DELETE.
+    await db.run('DELETE FROM movies WHERE id = ?', [id]);
+    console.log(`\n✅ Filme "${movie.title}" removido com sucesso.`);
+}
+
+export async function getAllMoviesFromDb(db) {
+    const movies = await db.all('SELECT * FROM movies ORDER BY id');
+    return movies;
 }

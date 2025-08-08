@@ -3,7 +3,7 @@
 // 'prompts' é uma biblioteca para criar interfaces de linha de comando interativas e amigáveis.
 // 'initializeDatabase' é a nossa função customizada para configurar o banco de dados.
 import prompts from 'prompts';
-import { initializeDatabase, addMovieInDb } from './database.js';
+import { initializeDatabase, addMovieInDb, editMovieInDb, removeMovieInDb, getAllMoviesFromDb } from './database.js';
 
 /**
  * Lista todos os filmes do banco de dados em uma tabela formatada.
@@ -12,7 +12,7 @@ import { initializeDatabase, addMovieInDb } from './database.js';
  */
 async function listMovies(db) {
     // Executa uma consulta SQL para selecionar todos os filmes, ordenados por ID.
-    const movies = await db.all('SELECT * FROM movies ORDER BY id');
+    const movies = await getAllMoviesFromDb(db);
     
     // Verifica se a consulta retornou algum filme.
     if (movies.length === 0) {
@@ -52,7 +52,7 @@ async function addMovie(db) {
         return;
     }
 
-    await addMovieInDb(db);
+    await addMovieInDb(db, movieData);
 }
 
 /**
@@ -104,12 +104,7 @@ async function editMovie(db) {
         return;
     }
 
-    // Executa a instrução SQL UPDATE para atualizar o filme no banco de dados.
-    await db.run(
-        `UPDATE movies SET title = ?, director = ?, rating = ?, box_office = ?, description = ?, released_at = ?, genre = ? WHERE id = ?`,
-        [newValues.title, newValues.director, newValues.rating, newValues.box_office, newValues.description, newValues.released_at, newValues.genre, id]
-    );
-    console.log(`\n✅ Filme com ID ${id} atualizado com sucesso!`);
+   await  editMovieInDb(db, id, newValues);
 }
 
 /**
@@ -149,9 +144,7 @@ async function removeMovie(db) {
     });
 
     if (confirm) {
-        // Executa a instrução SQL DELETE.
-        await db.run('DELETE FROM movies WHERE id = ?', [id]);
-        console.log(`\n✅ Filme "${movie.title}" removido com sucesso.`);
+        await removeMovieInDb(db, id, title);
     } else {
         console.log('\nℹ️  Remoção cancelada.');
     }

@@ -144,7 +144,7 @@ async function removeMovie(db) {
     });
 
     if (confirm) {
-        await removeMovieInDb(db, id, title);
+        await removeMovieInDb(db, id, movie.title);
     } else {
         console.log('\nℹ️  Remoção cancelada.');
     }

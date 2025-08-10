@@ -67,7 +67,7 @@ export async function editMovieInDb(db, id, newValues) {
 export async function removeMovieInDb(db, id, title) {
     // Executa a instrução SQL DELETE.
     await db.run('DELETE FROM movies WHERE id = ?', [id]);
-    console.log(`\n✅ Filme "${movie.title}" removido com sucesso.`);
+    console.log(`\n✅ Filme "${title}" removido com sucesso.`);
 }
 
 export async function getAllMoviesFromDb(db) {
